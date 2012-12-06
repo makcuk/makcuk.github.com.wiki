@@ -14,6 +14,8 @@ NimbusFS is a really distributed networked file system, designed to run over tho
  
 ### Network 
 
-NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 3) and delay times between nodes. 
+NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 3) and delay times between nodes. Typical network can look like this
 
-## Comparing with classic distributed filesystem
+![Fabnet network topology](http://nimbusfs.org/wiki_img/fabnet_topology.png)
+
+## Comparing with classic distributed filesystems
