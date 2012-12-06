@@ -64,4 +64,6 @@ As there are replicas of initial data block, users of filesystem will not see an
 
 >There are two settings about replica count - one is *network replica count* which is network-wide (default 3) and *client replica count* which can be set by client for selected number of files/folders. In case of network replicas, NimbusFS can check existent replica count for each block and restore number of redundant copies in case of missing. This process can be configured to start periodically or automatically on range changes, in this case only range which is changed goes to replica restore. Different case are client replica count, they are equal or bigger then network replica count, and they are under NimbusFS client software control, network only keeps them based on network replica count. 
 
-## Comparing with classic distributed filesystems
+### Metadata
+
+Each filesystem requires metadata - a structure where information about files stores. NimbusFS handles metadata information for each client isolated and there is not possible to access other client metadata. Metadata is key for whole client information, because only there exists mapping between actual filename and data block key id's and versioning information. 
