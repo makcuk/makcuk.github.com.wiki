@@ -33,6 +33,8 @@ There is no file concept in NimbusFS, minimal operational unit is data block. Da
 
 NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Average data block size is 64Mb and this gives us very huge theoretical filesystem size _2^160 * 0.064 = ~9.35*10^46 Tb_ of data. However, in real world scenario amount of data in one single filesystem will be smaller by practical reasons (there is no so much information on the Earth right now). 
 
-During network startup DHT range goes to first node in network
+DHT in NimbusFS is dynamic, during network startup DHT range goes to first node in network
 ![First node](http://nimbusfs.org/wiki_img/full_dht_range.png)
+then, when second node arrives, after handshake they split full range in two
+![Second node arrives](http://nimbusfs.org/wiki_img/dht_two_nodes.png)
 ## Comparing with classic distributed filesystems
