@@ -11,6 +11,7 @@ NimbusFS is a really distributed networked file system, designed to run over tho
 * DHT based storage with O(1) lookups
 * Encrypted node-node connections
 * Replication of data should be a part of storage network
+* 100% client isolation, no intercommunication or sharing between clients data sets
 * Client can override network replica set and increase replica count for selected set of data
 * X.509 based authentication, block chipher encryption on client-side
 * Metadata should be a part of client data and also encrypted and replicated
@@ -70,3 +71,4 @@ Each filesystem requires metadata - a structure where information about files st
 
 ![Metadata](http://nimbusfs.org/wiki_img/meta_structure.png)
 
+In NimbusFS metadata is a special kind of key-value database, which stores in the same storage network as other files. The only difference between regular block is that key id for metadata derived from internal client identification, used to initially get client metadata during connection. So here is a great benefit over traditional MDT/OST separation - no need to have dedicated metadata servers which means no potential failure, replication mechanism works for metadata blocks also, clients are very well isolated between each other.  
