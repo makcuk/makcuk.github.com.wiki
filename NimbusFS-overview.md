@@ -49,5 +49,10 @@ So, after whole network setup is done, whole range splits between all nodes in n
 
 >Block key calculated as _hashfunc(node_id + timestamp)_
 
-When 
+When block arrives into storage network, it goes to be replicated based on network replica count. In this case, replica block keys a generated in such way to be equidistant between each other to place blocks copies to another storage network nodes. 
+
+![Block and replicas](http://nimbusfs.org/wiki_img/block_replicas.png)
+
+
+
 ## Comparing with classic distributed filesystems
