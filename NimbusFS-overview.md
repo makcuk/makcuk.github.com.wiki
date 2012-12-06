@@ -31,5 +31,5 @@ There is no file concept in NimbusFS, minimal operational unit is data block. Da
 >there is impossible to have key conflict across your distributed hash table. 
 >More on [Wikipedia](http://en.wikipedia.org/wiki/Distributed_hash_table)
 
-NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Average data block size is 64Mb and this gives us very huge theoretical filesystem size 2^160 * 64Mb = ~8.93*10^43 Terabytes of data. 
+NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Average data block size is 64Mb and this gives us very huge theoretical filesystem size _2^160 * 0.064 = ~9.35*10^46 Tb_ of data. 
 ## Comparing with classic distributed filesystems
