@@ -2,7 +2,7 @@
 
 NimbusFS is a really distributed networked file system, designed to run over thousands of storage nodes in WAN environment, without any point of failure. Base set of requirements was:
 
-* Be [RAIN](http://www.nasuni.com/blog/108-rain_how_the_cloud_protects_your_data) compatible and 
+* Be [RAIN](http://www.nasuni.com/blog/108-rain_how_the_cloud_protects_your_data) concept compatible 
 * Should have Eventual consistency of data based on CAP theorem
 * Should introduce data versioning and snapshots
 * Storage network should be self-organized graph with many to many model
@@ -23,7 +23,7 @@ NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a n
 
 Each node keep it's connection with 4 (default) peers as a connection pool and track this links reliability periodically. 
 
-### DHT block storage
+### DDHT block storage and replication
 
 There is no file concept in NimbusFS, minimal operational unit is data block. Data block can contain any type of information and it is addressed by a key in DHT. 
 >DHT is a Distributed Hash table technology, very similar to classic key/value hash table but 
@@ -59,4 +59,8 @@ But what happens if we one of nodes goes down ? In this case, range which assign
 Here is drawing of how ranges merges when Node3 goes down
 
 ![Merge ranges](http://nimbusfs.org/wiki_img/dht_merge_range.png)
+
+As there are replicas of initial data block, users of filesystem will not see any service interruption, theirs data will be served as usual. 
+
+>There are two settings about replica count - one is *network replica count* which is network-wide (default 3) and *client replica count* which can be set by client for selected number of files/folders. In case of network replicas, NimbusFS can check existent replica count for each block and restore number of redundant copies in case of missing. This process can be configured to start periodically or automatically on range changes, in this case only range which is changed goes to replica restore. Different case are client replica count, they are equal or bigger then network replica count, and they are under NimbusFS client software control, network only keeps them based on network replica count. 
 ## Comparing with classic distributed filesystems
