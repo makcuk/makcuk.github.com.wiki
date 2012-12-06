@@ -67,3 +67,6 @@ As there are replicas of initial data block, users of filesystem will not see an
 ### Metadata
 
 Each filesystem requires metadata - a structure where information about files stores. NimbusFS handles metadata information for each client isolated and there is not possible to access other client metadata. Metadata is key for whole client information, because only there exists mapping between actual filename and data block key id's and versioning information. 
+
+![Metadata](http://nimbusfs.org/wiki_img/meta_structure.png)
+
