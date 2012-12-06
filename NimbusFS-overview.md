@@ -41,4 +41,10 @@ then, when second node arrives, after handshake they split full range in two
 
 ![Second node arrives](http://nimbusfs.org/wiki_img/dht_two_nodes.png)
 
+When next node comes, range goes to be split one more time in two
+
+![Third node arrives](http://nimbusfs.org/wiki_img/dht_three_nodes.png)
+
+So, after whole network setup is done, whole range splits between all nodes in network equally. Each data block which is placed into storage network have a key id which assigns it to node which holds this range. >Block key calculated as _hashfunc(node_id + timestamp)_
+
 ## Comparing with classic distributed filesystems
