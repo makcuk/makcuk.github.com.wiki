@@ -2,6 +2,9 @@
 
 NimbusFS is a really distributed networked file system, designed to run over thousands of storage nodes in WAN environment, without any point of failure. Base set of requirements was:
 
+* Be [RAIN](http://www.nasuni.com/blog/108-rain_how_the_cloud_protects_your_data) compatible and 
+* Should have Eventual consistency of data based on CAP theorem
+* Should introduce data versioning and snapshots
 * Storage network should be self-organized graph with many to many model
 * No central servers, like metadata, config or any other servers required
 * Each node in network should provide same services as any other node 
@@ -12,10 +15,19 @@ NimbusFS is a really distributed networked file system, designed to run over tho
 * X.509 based authentication, block chipher encryption on client-side
 * Metadata should be a part of client data and also encrypted and replicated
  
-### Network 
+### Network basics
 
-NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 3) and delay times between nodes. Typical network can look like this
+NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 4) and delay times between nodes. Typical network can look like this
 
 ![Fabnet network topology](http://nimbusfs.org/wiki_img/fabnet_topology.png)
+
+Each node keep it's connection with 4 (default) peers as a connection pool and track this links reliability periodically. 
+
+### DHT block storage
+
+There is no file concept in NimbusFS, minimal operational unit is data block. Data block can contain any type of information and it is addressed by a key in DHT. 
+>DHT
+>DHT
+>DHT
 
 ## Comparing with classic distributed filesystems
