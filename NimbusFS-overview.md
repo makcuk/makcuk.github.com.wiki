@@ -53,6 +53,7 @@ When block arrives into storage network, it goes to be replicated based on netwo
 
 ![Block and replicas](http://nimbusfs.org/wiki_img/block_replicas.png)
 
-
+But what happens if we one of nodes goes down ? In this case, range which assigned to node will be united with other node range in direction to 0. After this, node which takes that range start serving largest range in network. When node comes back, largest range in DHT split in two and it gets it's range back. If there were any new data placements into that range, this blocks will be copied to returning node.
+> This process is called *recovery*. During it, timestamps and keys compared, and if there is newer block with same key, it overwrites old one
 
 ## Comparing with classic distributed filesystems
