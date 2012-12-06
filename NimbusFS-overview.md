@@ -26,8 +26,8 @@ Each node keep it's connection with 4 (default) peers as a connection pool and t
 
 ### DDHT block storage and replication
 
-There is no file concept in NimbusFS, minimal operational unit is data block. Data block can contain any type of information and it is addressed by a key in DHT. 
->DHT is a Distributed Hash table technology, very similar to classic key/value hash table but 
+There is no file concept in NimbusFS storage network, it's operates with data blocks. Data block can contain any type of information and it is addressed by a hash key in DHT. 
+>DDHT is a Dynamic Distributed Hash table technology, very similar to classic key/value hash table but 
 >keys are in selected range and distributed over nodes. Based on hash function you can trust that 
 >there is impossible to have key conflict across your distributed hash table. 
 >More on [Wikipedia](http://en.wikipedia.org/wiki/Distributed_hash_table)
