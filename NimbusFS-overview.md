@@ -24,7 +24,7 @@ NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a n
 
 Each node keep it's connection with minimum 4 (default) peers as a connection pool and track this links reliability periodically. 
 
-> Fabnet works with instances called *Operations*, they are a plugins to Fabnet core which have access to network resources and can communicate through Fabnet cloud. For storage services DDHT operations are used, but there is possibility to have another Operations mixed in, for example *Computing operations* can co-exist and perform distributed computing using Fabnet layer to synchronize algorithm and DDHT Operations for data pipelining. 
+> Fabnet works with instances called *Operations*, they are a plugins to Fabnet core which have access to network resources and can communicate through Fabnet cloud. For storage services DDHT operations are used, but there is possibility to have another Operations mixed in, for example *Computing operations* can co-exist and perform distributed computing using Fabnet layer to synchronize algorithm and *DDHT Operations* for data pipelining. 
 
 ### DDHT block storage and replication
 
