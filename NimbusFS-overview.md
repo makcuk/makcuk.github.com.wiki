@@ -22,7 +22,9 @@ NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a n
 
 ![Fabnet network topology](http://nimbusfs.org/wiki_img/fabnet_topology.png)
 
-Each node keep it's connection with 4 (default) peers as a connection pool and track this links reliability periodically. 
+Each node keep it's connection with minimum 4 (default) peers as a connection pool and track this links reliability periodically. 
+
+> Fabnet works with instances called *Operations*, they are a plugins to Fabnet core which have access to network resources and can communicate through Fabnet cloud. For storage services DDHT operations are used, but there is possibility to have another Operations mixed in, for example *Computing operations* can co-exist and perform distributed computing using Fabnet layer to synchronize algorithm and DDHT Operations for data pipelining. 
 
 ### DDHT block storage and replication
 
@@ -72,3 +74,7 @@ Each filesystem requires metadata - a structure where information about files st
 ![Metadata](http://nimbusfs.org/wiki_img/meta_structure.png)
 
 In NimbusFS metadata is a special kind of key-value database, which stores in the same storage network as other files. The only difference between regular block is that key id for metadata derived from internal client identification, used to initially get client metadata during connection. So here is a great benefit over traditional MDT/OST separation - no need to have dedicated metadata servers which means no potential failure, replication mechanism works for metadata blocks also, clients are very well isolated between each other.  
+
+Metadata also stores version information in journal-style form. All metadata operations are logged and it is possible to undo/redo changes with metadata information. 
+
+As metadata is only key to client data, it should be easy located by client. In this case each client metadata block key id is a result of hash function over customer CN attribute in X.509 certificate used during authorization. 
