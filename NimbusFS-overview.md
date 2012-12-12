@@ -78,3 +78,16 @@ In NimbusFS metadata is a special kind of key-value database, which stores in th
 Metadata also stores version information in journal-style form. All metadata operations are logged and it is possible to undo/redo changes with metadata information. 
 
 As metadata is only key to filesystem data, it should be easy located by client code. In this case each client metadata block key id is a result of hash function over customer CN attribute in X.509 certificate used during authorization (default). 
+
+## Client
+
+NumbusFS requires that some portion of filesystem job performs in client portion of code. This includes:
+
+* Metadata operations
+* Encryption
+* Data cache
+
+Default NimbusFS client provides a library which can be used directly in software or filesystem can be exported through internal Webdav server. 
+
+
+![Client architecture](http://nimbusfs.org/wiki_img/client_network.png)
