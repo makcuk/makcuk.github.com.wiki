@@ -91,3 +91,11 @@ Default NimbusFS client provides a library which can be used directly in softwar
 
 
 ![Client architecture](http://nimbusfs.org/wiki_img/client_network.png)
+
+### Client workflow
+
+#### Authentification
+
+#### Filesystem operations
+First of all, as there was mentioned in upper section about network, Fabnet with DDHT stores only blocks. That's why, client software translates incoming files into blocks, sends into storage network and vice-versa.
+When file arrives to client for uploading it splits into blocks and each block goes through *Security Provider* which enc
