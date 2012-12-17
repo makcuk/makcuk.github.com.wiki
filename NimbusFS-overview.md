@@ -92,9 +92,13 @@ Default NimbusFS client provides a library which can be used directly in softwar
 
 ![Client architecture](http://nimbusfs.org/wiki_img/client_network.png)
 
-### Client workflow
+### Connection
 
-#### Authentification
+#### Network and Authentification
+All clients of Nimbus Filesystem should have their own certificate, which allows them to access network. Such certificates are signed by network clients key and connection can be established only with valid, signed and not expired certificate. 
+
+Certificates are located in key store file, which requires a pin-code for access. This pin-code requires to be entered once NimbusFS client code establishes first connection to network. If there are no valid certificate, client software will offer certificate generation. Process is fully compatible with x.509 PKI process, when key pair and certificate request generated on client machine, and signed by CA. In case of NimbusFS, current CA implementation requires that CN= filled by a special token id. Contact your system administrator or service operator to obtain such token id. 
+*Also USB Token hardware can be used for storing certificates. Right now only eSecuTech Unitoken PRO supported on all platforms except Mac OS X.*
 
 #### Filesystem operations
 First of all, as there was mentioned in upper section about network, Fabnet with DDHT stores only blocks. That's why, client software translates incoming files into blocks, sends into storage network and vice-versa.
