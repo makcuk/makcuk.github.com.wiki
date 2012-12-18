@@ -1,4 +1,4 @@
-![NimbusFS home](http://nimbusfs.org)
+[NimbusFS home](http://nimbusfs.org)
 
 ## Architecture overview
 
