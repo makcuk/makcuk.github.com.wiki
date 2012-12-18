@@ -92,8 +92,6 @@ Default NimbusFS client provides a library which can be used directly in softwar
 
 ![Client architecture](http://nimbusfs.org/wiki_img/client_network.png)
 
-### Connection
-
 #### Network and Authentification
 All clients of Nimbus Filesystem should have their own certificate, which allows them to access network. Such certificates are signed by network clients key and connection can be established only with valid, signed and not expired certificate. 
 
