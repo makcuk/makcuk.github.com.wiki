@@ -102,5 +102,9 @@ Certificates are located in key store file, which requires a pin-code for access
 
 #### Filesystem operations
 First of all, as there was mentioned in upper section about network, Fabnet with DDHT stores only blocks. That's why, client software translates incoming files into blocks, sends into storage network and vice-versa.
-When file arrives to client for uploading it splits into blocks and each block goes through *Security Provider* which performs optional encryption (for GUI client with Webdav, encryption is always _On_). Depending of settings it's possible to select different ciphers for encryption, default is AES-CBC. 
->There is effort for supporting GOST ciphers for some countries, stay tuned
+When file arrives to client for uploading it splits into blocks and each block goes through *Security Provider* which performs optional encryption (for GUI client with Webdav, encryption is always _On_). Depending of settings it's possible to select different ciphers for encryption, default is AES-CBC. Key for encryption is derived from user certificate (see source code).
+>There is effort for supporting GOST ciphers for some countries with special versions of USB Tokens, stay tuned
+
+After encryption, blocks are placed to outgoing queue. There are settings for number of outgoing sessions and upload manager takes this into account during uploading to network. In network, each block is assigned a key id in DDHT key space and placed to selected node. See Fabnet operations.
+
+When files placed to client cache, all access to them served from this cache, but when there is no file locally, it goes to Download manager, which performs search through DDHT and finds all blocks for selected file. Search requests can return primary block id's or replicas, there is no matter which one will be taken by Download manager. After blocks download complete, Security manager performs decryption of each block. If decryption failed, this produce errors. 
