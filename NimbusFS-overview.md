@@ -102,4 +102,5 @@ Certificates are located in key store file, which requires a pin-code for access
 
 #### Filesystem operations
 First of all, as there was mentioned in upper section about network, Fabnet with DDHT stores only blocks. That's why, client software translates incoming files into blocks, sends into storage network and vice-versa.
-When file arrives to client for uploading it splits into blocks and each block goes through *Security Provider* which enc
+When file arrives to client for uploading it splits into blocks and each block goes through *Security Provider* which performs optional encryption (for GUI client with Webdav, encryption is always _On_). Depending of settings it's possible to select different ciphers for encryption, default is AES-CBC. 
+>There is effort for supporting GOST ciphers for some countries, stay tuned
