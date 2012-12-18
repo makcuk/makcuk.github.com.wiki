@@ -1,3 +1,5 @@
+![NimbusFS home](http://nimbusfs.org)
+
 ## Architecture overview
 
 NimbusFS is a really distributed networked file system, designed to run over thousands of storage nodes in WAN environment, without any point of failure. Base set of requirements was:
