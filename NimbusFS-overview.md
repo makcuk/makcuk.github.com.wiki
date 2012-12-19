@@ -36,7 +36,7 @@ There is no file concept in NimbusFS storage network, it's operates with data bl
 >there is impossible to have key conflict across your distributed hash table. 
 >More on [Wikipedia](http://en.wikipedia.org/wiki/Distributed_hash_table)
 
-NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Average data block size is 64Mb and this gives us very huge theoretical filesystem size _2^160 * 0.064 = ~9.35*10^46 Tb_ of data. However, in real world scenario amount of data in one single filesystem will be smaller by practical reasons (there is no so much information on the Earth right now). 
+NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Let's assume that average data block size is 64Mb (this is based on tests) and this gives us very huge theoretical filesystem size _2^160 * 0.064 = ~9.35*10^46 Tb_ of data. However, in real world scenario amount of data in one single filesystem will be smaller by practical reasons (there is no so much information on the Earth right now). 
 
 DHT in NimbusFS is dynamic, during network startup DHT range goes to first node in network
 
@@ -59,7 +59,7 @@ When block arrives into storage network, it goes to be replicated based on netwo
 ![Block and replicas](http://nimbusfs.org/wiki_img/block_replicas.png)
 
 But what happens if we one of nodes goes down ? In this case, range which assigned to node will be merged with other node range in direction to 0. After this, node which takes that range start serving largest range in network. When node comes back, largest range in DHT split in two and it gets it's range back. If there were any new data placements into that range, this blocks will be copied to returning node.
-> This process is called *recovery*. During it, timestamps and keys compared, and if there is newer block with same key, it overwrites old one
+> This process is called *resumption*. During it, timestamps and keys compared, and if there is newer block with same key, it overwrites old one
 
 Here is drawing of how ranges merges when Node3 goes down
 
@@ -67,15 +67,14 @@ Here is drawing of how ranges merges when Node3 goes down
 
 As there are replicas of initial data block, users of filesystem will not see any service interruption, theirs data will be served as usual. 
 
->There are two settings about replica count - one is *network replica count* which is network-wide (default 3) and *client replica count* which can be set by client for selected number of files/folders. In case of network replicas, NimbusFS can check existent replica count for each block and restore number of redundant copies in case of missing. This process can be configured to start periodically or automatically on range changes, in this case only range which is changed goes to replica restore. Different case are client replica count, they are equal or bigger then network replica count, and they are under NimbusFS client software control, network only keeps them based on network replica count. 
-
+>There are two settings about replica count - one is *network replica count* which is network-wide (default 3) and *client replica count* which can be set by client for selected number of files/folders. In case of network replicas, NimbusFS can check existent replica count for each block and restore number of redundant copies in case of missing ones. This process can be configured to start periodically or automatically on range changes, in this case only range which is changed goes to replica restore. 
 ### Metadata
 
 Each filesystem requires metadata - a structure where information about files stores. NimbusFS handles metadata information for each client isolated and there is not possible to access other client metadata. Metadata is key for whole client information, because only there exists mapping between actual filename and data block key id's and versioning information. 
 
 ![Metadata](http://nimbusfs.org/wiki_img/meta_structure.png)
 
-In NimbusFS metadata is a special kind of key-value database, which stores in the same storage network as other files. The only difference between regular block is that key id for metadata derived from internal client identification, used to initially get client metadata during connection. So here is a great benefit over traditional MDT/OST separation - no need to have dedicated metadata servers which means no potential failure, replication mechanism works for metadata blocks also, clients are very well isolated between each other.  
+In NimbusFS metadata is a special kind of key-value database, which stores in the same storage network as other data. The only difference between regular block is that key id for metadata derived from internal client identification, used to initially get client metadata during connection. So here is a great benefit over traditional MDT/OST separation - no need to have dedicated metadata servers which means no potential failure, replication mechanism works for metadata blocks also, clients are very well isolated between each other.  
 
 Metadata also stores version information in journal-style form. All metadata operations are logged and it is possible to undo/redo changes with metadata information. 
 
