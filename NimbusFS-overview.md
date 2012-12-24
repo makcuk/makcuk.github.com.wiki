@@ -1,7 +1,8 @@
 [NimbusFS home](http://nimbusfs.org)
 
-### Contents
+# Contents
 <a href="#arch">Architecture overview</a>
+<a href="#network">Network basics</a>
 <a id="arch"></a>
 ## Architecture overview
 
