@@ -18,6 +18,7 @@ NimbusFS is a really distributed networked file system, designed to run over tho
 * X.509 based authentication, block chipher encryption on client-side
 * Metadata should be a part of client data and also encrypted and replicated
  
+<a id="network"></a>
 ### Network basics
 
 NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 4) and delay times between nodes. Typical network can look like this
