@@ -3,6 +3,11 @@
 # Contents
 <p><a href="#arch">Architecture overview</a></p>
 <p><a href="#network">Network basics</a></p>
+<p><a href="#ddht">DDHT block storage and replication</a></p>
+<p><a href="#metadata">Metadata</a></p>
+<p><a href="#client">Client operations</a></p>
+
+
 <a id="arch"></a>
 ## Architecture overview
 
@@ -33,6 +38,7 @@ Each node keep it's connection with minimum 4 (default) peers as a connection po
 
 > Fabnet works with instances called *Operations*, they are a plugins to Fabnet core which have access to network resources and can communicate through Fabnet cloud. For storage services DDHT operations are used, but there is possibility to have another Operations mixed in, for example *Computing operations* can co-exist and perform distributed computing using Fabnet layer to synchronize algorithm and *DDHT Operations* for data pipelining. 
 
+<a id="ddht"></a>
 ### DDHT block storage and replication
 
 There is no file concept in NimbusFS storage network, it's operates with data blocks. Data block can contain any type of information and it is addressed by a hash key in DHT. 
@@ -73,6 +79,8 @@ Here is drawing of how ranges merges when Node3 goes down
 As there are replicas of initial data block, users of filesystem will not see any service interruption, theirs data will be served as usual. 
 
 >There are two settings about replica count - one is *network replica count* which is network-wide (default 3) and *client replica count* which can be set by client for selected number of files/folders. In case of network replicas, NimbusFS can check existent replica count for each block and restore number of redundant copies in case of missing ones. This process can be configured to start periodically or automatically on range changes, in this case only range which is changed goes to replica restore. 
+
+<a id="metadata"></a>
 ### Metadata
 
 Each filesystem requires metadata - a structure where information about files stores. NimbusFS handles metadata information for each client isolated and there is not possible to access other client metadata. Metadata is key for whole client information, because only there exists mapping between actual filename and data block key id's and versioning information. 
@@ -85,6 +93,7 @@ Metadata also stores version information in journal-style form. All metadata ope
 
 As metadata is only key to filesystem data, it should be easy located by client code. In this case each client metadata block key id is a result of hash function over customer CN attribute in X.509 certificate used during authorization (default). 
 
+<a id="client"></a>
 ## Client
 
 NumbusFS requires that some portion of filesystem job performs in client portion of code. This includes:
