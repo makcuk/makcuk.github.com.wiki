@@ -110,8 +110,8 @@ Default NimbusFS client provides a library which can be used directly in softwar
 #### Network and Authentification
 All clients of Nimbus Filesystem should have their own certificate, which allows them to access network. Such certificates are signed by network clients key and connection can be established only with valid, signed and not expired certificate. 
 
-Certificates are located in key store file, which requires a pin-code for access. This pin-code requires to be entered once NimbusFS client code establishes first connection to network. If there are no valid certificate, client software will offer certificate generation. Process is fully compatible with x.509 PKI process, when key pair and certificate request generated on client machine, and signed by CA. In case of NimbusFS, current CA implementation requires that CN= filled by a special token id. Contact your system administrator or service operator to obtain such token id. 
-*Also USB Token hardware can be used for storing certificates. Right now only eSecuTech Unitoken PRO supported on all platforms except Mac OS X.*
+Certificates are located in key store device in PKCS#12 format, which requires a pin-code for access. This pin-code requires to be entered once NimbusFS client code establishes first connection to network. If there are no valid certificate, client software will offer certificate generation. Process is fully compatible with x.509 PKI process, when key pair and certificate request generated on client machine, and signed by CA. In case of NimbusFS, current CA implementation requires that CN= filled by a special token id. Contact your system administrator or service operator to obtain such token id. 
+* Current implementation uses USB flash drives as a container for key chain. After initial format during first network connect, that flash drive become a key chain storage plus additional FAT filesystem.
 
 #### Filesystem operations
 First of all, as there was mentioned in upper section about network, Fabnet with DDHT stores only blocks. That's why, client software translates incoming files into blocks, sends into storage network and vice-versa.
@@ -120,4 +120,9 @@ When file arrives to client for uploading it splits into blocks and each block g
 
 After encryption, blocks are placed to outgoing queue. There are settings for number of outgoing sessions and upload manager takes this into account during uploading to network. In network, each block is assigned a key id in DDHT key space and placed to selected node. See Fabnet operations.
 
+#### Cache
+
 When files placed to client cache, all access to them served from this cache, but when there is no file locally, it goes to Download manager, which performs search through DDHT and finds all blocks for selected file. Search requests can return primary block id's or replicas, there is no matter which one will be taken by Download manager. After blocks download complete, Security manager performs decryption of each block. If decryption failed, this produce errors. 
+
+>Setting cache size limit to 0 will produce such configuration, which can act as local encrypted drive with cloud synchronization.
+
