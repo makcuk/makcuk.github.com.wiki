@@ -32,7 +32,7 @@ NimbusFS is a really distributed networked file system, designed to run over tho
 
 NimbusFS is a application which runs on the top of Fabnet network. Fabnet is a network controller code which organizes connected graph of nodes with primary and redundant links. There is no need to specify this links, network organizes itself based on connectivity factor (default is 4) and delay times between nodes. Typical network can look like this
 
-![Fabnet network topology](http://nimbusfs.org/wiki_img/fabnet_topology.png)
+![Fabnet network topology](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/fabnet_topology.png)
 
 Each node keep it's connection with minimum 4 (default) peers as a connection pool and track this links reliability periodically. 
 
@@ -125,4 +125,3 @@ After encryption, blocks are placed to outgoing queue. There are settings for nu
 When files placed to client cache, all access to them served from this cache, but when there is no file locally, it goes to Download manager, which performs search through DDHT and finds all blocks for selected file. Search requests can return primary block id's or replicas, there is no matter which one will be taken by Download manager. After blocks download complete, Security manager performs decryption of each block. If decryption failed, this produce errors. 
 
 >Setting cache size limit to 0 will produce such configuration, which can act as local encrypted drive with cloud synchronization.
-
