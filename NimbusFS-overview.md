@@ -51,15 +51,15 @@ NimbusFS DHT size is 2^160, so theoretically, it can store 2^160 data blocks. Le
 
 DHT in NimbusFS is dynamic, during network startup DHT range goes to first node in network
 
-![First node](http://nimbusfs.org/wiki_img/full_dht_range.png)
+![First node](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/full_dht_range.png)
 
 then, when second node arrives, after handshake they split full range in two
 
-![Second node arrives](http://nimbusfs.org/wiki_img/dht_two_nodes.png)
+![Second node arrives](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/dht_two_nodes.png)
 
 When next node comes, range goes to be split one more time in two
 
-![Third node arrives](http://nimbusfs.org/wiki_img/dht_three_nodes.png)
+![Third node arrives](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/dht_three_nodes.png)
 
 So, after whole network setup is done, whole range splits between all nodes in network equally. Each data block which is placed into storage network have a key id which assigns it to node which holds this range. 
 
@@ -67,14 +67,14 @@ So, after whole network setup is done, whole range splits between all nodes in n
 
 When block arrives into storage network, it goes to be replicated based on network replica count. In this case, replica block keys a generated in such way to be equidistant between each other to place blocks copies to another storage network nodes. 
 
-![Block and replicas](http://nimbusfs.org/wiki_img/block_replicas.png)
+![Block and replicas](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/block_replicas.png)
 
 But what happens if we one of nodes goes down ? In this case, range which assigned to node will be merged with other node range in direction to 0. After this, node which takes that range start serving largest range in network. When node comes back, largest range in DHT split in two and it gets it's range back. If there were any new data placements into that range, this blocks will be copied to returning node.
 > This process is called *resumption*. During it, timestamps and keys compared, and if there is newer block with same key, it overwrites old one
 
 Here is drawing of how ranges merges when Node3 goes down
 
-![Merge ranges](http://nimbusfs.org/wiki_img/dht_merge_range.png)
+![Merge ranges](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/dht_merge_range.png)
 
 As there are replicas of initial data block, users of filesystem will not see any service interruption, theirs data will be served as usual. 
 
@@ -85,7 +85,7 @@ As there are replicas of initial data block, users of filesystem will not see an
 
 Each filesystem requires metadata - a structure where information about files stores. NimbusFS handles metadata information for each client isolated and there is not possible to access other client metadata. Metadata is key for whole client information, because only there exists mapping between actual filename and data block key id's and versioning information. 
 
-![Metadata](http://nimbusfs.org/wiki_img/meta_structure.png)
+![Metadata](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/meta_structure.png)
 
 In NimbusFS metadata is a special kind of key-value database, which stores in the same storage network as other data. The only difference between regular block is that key id for metadata derived from internal client identification, used to initially get client metadata during connection. So here is a great benefit over traditional MDT/OST separation - no need to have dedicated metadata servers which means no potential failure, replication mechanism works for metadata blocks also, clients are very well isolated between each other.  
 
@@ -105,7 +105,7 @@ NumbusFS requires that some portion of filesystem job performs in client portion
 Default NimbusFS client provides a library which can be used directly in software or filesystem can be exported through internal Webdav server. 
 
 
-![Client architecture](http://nimbusfs.org/wiki_img/client_network.png)
+![Client architecture](https://github.com/makcuk/makcuk.github.com/blob/master/wiki_img/client_network.png)
 
 #### Network and Authentification
 All clients of Nimbus Filesystem should have their own certificate, which allows them to access network. Such certificates are signed by network clients key and connection can be established only with valid, signed and not expired certificate. 
